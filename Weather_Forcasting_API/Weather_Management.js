@@ -42,7 +42,7 @@ export class WeatherManagement {
       }
 
       const data = await response.json();
-      if (!data) {
+      if (!data || !data.current) {
         throw new Error("Weather data not found");
       }
       return data;
